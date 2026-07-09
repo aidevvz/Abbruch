@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Faq from "../components/Faq.astro";
+import { site } from "../config/site";
+
+const title = `Abbruch & Entrümpelung ${site.address.city} | ${site.brandName}`;
+const description = `Ausführender Betrieb für Abbruch, Rückbau und Entrümpelung in ${site.serviceAreaLabel}. Klare Abläufe, saubere Ausführung, termintreu. Jetzt unverbindlich anfragen.`;
+
+const faqs = [
+  {
+    question: "Welche Leistungen bieten Sie an?",
+    answer:
+      "Wir übernehmen Abbruch und Rückbau (Gebäudeabbruch, Teilabbruch, Entkernung, Betonabbruch) sowie Entrümpelungen (Wohnung, Verlassenschaft, Keller und Dachboden, Haushaltsauflösung). Beide Bereiche führen wir mit eigenem Personal aus.",
+  },
+  {
+    question: "In welchem Gebiet sind Sie tätig?",
+    answer: `Unser Einzugsgebiet umfasst ${site.serviceAreaLabel}. Für Objekte außerhalb dieses Gebiets fragen Sie bitte kurz an – wir prüfen die Machbarkeit im Einzelfall.`,
+  },
+  {
+    question: "Wie schnell bekomme ich ein Angebot?",
+    answer:
+      "Nach Ihrer Anfrage vereinbaren wir eine Besichtigung vor Ort und erstellen im Anschluss ein schriftliches, transparentes Angebot. So sehen Sie Umfang und Kosten vor Auftragsvergabe klar.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/" ogType="website">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Abbruch · Rückbau · Entrümpelung</p>
+      <h1>Zwei Gewerke, ein verlässlicher Partner in {site.address.city}.</h1>
+      <p class="lead">
+        Ob kontrollierter Gebäudeabbruch oder diskrete Entrümpelung – wir planen
+        sauber, arbeiten termintreu und hinterlassen ein besenreines Ergebnis.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={`tel:${site.phoneE164}`}
+          >{site.phoneDisplay} anrufen</a
+        >
+        <a class="btn btn-ghost" href="/kontakt/">Unverbindlich anfragen</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="tick-rule" />
+
+  <!-- Zwei strikt getrennte Silos, klare Weiche für die zwei Zielgruppen -->
+  <section class="section">
+    <div class="wrap">
+      <div class="silo-split">
+        <article class="silo-card abbruch">
+          <p class="eyebrow" style="color:#fff">Für Bau & Sanierung</p>
+          <h2>Abbruch &amp; Rückbau</h2>
+          <p>
+            Gebäudeabbruch, Teilabbruch, Entkernung und Betonabbruch – technisch
+            geplant, mit sortenreiner Trennung und geregelter Entsorgung.
+          </p>
+          <a class="btn btn-primary" href="/abbruch/">Zum Abbruch</a>
+        </article>
+
+        <article class="silo-card entruempelung">
+          <p class="eyebrow" style="color:#fff">Für Private, Erben & Vermieter</p>
+          <h2>Entrümpelung</h2>
+          <p>
+            Wohnungsentrümpelung, Verlassenschaft, Keller und Dachboden – ruhig,
+            diskret und respektvoll abgewickelt, wenn die Situation belastend ist.
+          </p>
+          <a class="btn btn-primary" href="/entruempelung/">Zur Entrümpelung</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ablauf: gibt Orientierung, keine erfundenen Behauptungen -->
+  <section class="section section--concrete">
+    <div class="wrap">
+      <p class="eyebrow">So läuft es ab</p>
+      <h2>Von der Anfrage bis zur Übergabe</h2>
+      <div class="grid grid-3" style="margin-top:1.5rem">
+        <div class="card">
+          <h3>1 · Besichtigung</h3>
+          <p>
+            Wir sehen uns das Objekt an, klären Umfang, Zugang und Besonderheiten
+            und beantworten Ihre Fragen direkt vor Ort.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2 · Angebot</h3>
+          <p>
+            Sie erhalten ein schriftliches, nachvollziehbares Angebot mit klarem
+            Leistungsumfang – ohne versteckte Posten.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3 · Ausführung</h3>
+          <p>
+            Termintreue Durchführung mit eigenem Team, ordnungsgemäßer Entsorgung
+            und besenreiner Übergabe.
+          </p>
+        </div>
+      </div>
+
+      <!-- TODO(Betrieb): Echte Vertrauenssignale ergänzen (Jahre Erfahrung,
+           Referenzobjekte, Versicherung, Mitgliedschaften) – nur Belegbares. -->
+    </div>
+  </section>
+
+  <Faq heading="Kurz gefragt" faqs={faqs} />
+
+  <section class="section section--ink">
+    <div class="wrap wrap-narrow" style="text-align:center">
+      <h2>Objekt besprechen?</h2>
+      <p class="lead">
+        Rufen Sie an oder schildern Sie Ihr Anliegen – wir melden uns rasch
+        zurück.
+      </p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href={`tel:${site.phoneE164}`}
+          >{site.phoneDisplay}</a
+        >
+        <a class="btn btn-ghost" href="/kontakt/">Zum Kontaktformular</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

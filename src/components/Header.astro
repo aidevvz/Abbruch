@@ -1,0 +1,66 @@
+---
+import { site } from "../config/site";
+
+interface Props {
+  silo?: "abbruch" | "entruempelung" | null;
+}
+const { silo = null } = Astro.props;
+
+const nav = [
+  { href: "/abbruch/", label: "Abbruch" },
+  { href: "/entruempelung/", label: "Entrümpelung" },
+  { href: "/referenzen/", label: "Referenzen" },
+  { href: "/ratgeber/", label: "Ratgeber" },
+  { href: "/kontakt/", label: "Kontakt" },
+];
+
+const current = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === "/" ? current === "/" : current.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label={`${site.brandName} – Startseite`}>
+      <span class="mark" aria-hidden="true"></span>
+      {site.brandName}
+    </a>
+
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary header-cta" href={`tel:${site.phoneE164}`}>
+        {site.phoneDisplay} anrufen
+      </a>
+
+      <details class="nav-toggle">
+        <summary aria-label="Menü öffnen">Menü</summary>
+        <div class="mobile-menu">
+          <ul>
+            {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            <li>
+              <a class="btn btn-primary" href={`tel:${site.phoneE164}`}>
+                {site.phoneDisplay} anrufen
+              </a>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

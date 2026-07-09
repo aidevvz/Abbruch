@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+---
+<BaseLayout
+  title={`Seite nicht gefunden | ${site.brandName}`}
+  description="Die aufgerufene Seite existiert nicht. Zurück zur Startseite oder direkt Kontakt aufnehmen."
+  path="/404/"
+  noindex={true}
+>
+  <section class="section">
+    <div class="wrap wrap-narrow" style="text-align:center">
+      <p class="eyebrow" style="justify-content:center">Fehler 404</p>
+      <h1>Diese Seite gibt es nicht (mehr).</h1>
+      <p class="lead">Vielleicht hilft einer dieser Wege weiter:</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="/">Zur Startseite</a>
+        <a class="btn btn-ghost" href="/abbruch/">Abbruch</a>
+        <a class="btn btn-ghost" href="/entruempelung/">Entrümpelung</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

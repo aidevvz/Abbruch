@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnswerFirst from "../../components/AnswerFirst.astro";
+import CostTable from "../../components/CostTable.astro";
+import Faq from "../../components/Faq.astro";
+import { site } from "../../config/site";
+import { serviceSchema } from "../../lib/schema";
+
+const path = "/abbruch/";
+const title = `Abbruch & Rückbau ${site.address.city} | ${site.brandName}`;
+const description = `Gebäudeabbruch, Teilabbruch, Entkernung und Betonabbruch in ${site.serviceAreaLabel}. Technisch geplant, sortenrein getrennt, geregelt entsorgt. Angebot anfragen.`;
+
+const breadcrumbs = [
+  { name: "Start", url: new URL("/", site.domain).href },
+  { name: "Abbruch & Rückbau", url: new URL(path, site.domain).href },
+];
+
+const schema = serviceSchema({
+  name: "Abbruch und Rückbau",
+  serviceType: "Abbrucharbeiten",
+  description:
+    "Ausführung von Gebäudeabbruch, Teilabbruch, Entkernung und Betonabbruch inklusive sortenreiner Trennung und geregelter Entsorgung.",
+  url: new URL(path, site.domain).href,
+});
+
+const leistungen = [
+  { href: "/abbruch/gebaeudeabbruch/", title: "Gebäudeabbruch", text: "Kompletter Abbruch von Wohn- und Gewerbegebäuden inkl. Fundament." },
+  { href: "/abbruch/teilabbruch/", title: "Teilabbruch", text: "Gezielter Rückbau einzelner Bauteile bei laufendem Bestand." },
+  { href: "/abbruch/entkernung/", title: "Entkernung", text: "Rückbau bis auf den Rohbau als Vorbereitung für die Sanierung." },
+  { href: "/abbruch/betonabbruch/", title: "Betonabbruch", text: "Trennen und Abtragen von Stahlbeton mit passender Technik." },
+];
+
+const faqs = [
+  {
+    question: "Brauche ich für den Abbruch eine Genehmigung?",
+    answer:
+      "Ob eine Abbruchbewilligung oder -anzeige nötig ist, richtet sich nach Bauordnung des Bundeslandes und Objekt. Wir weisen im Rahmen der Besichtigung auf typische Erfordernisse hin; die verbindliche Auskunft erteilt die zuständige Baubehörde.",
+  },
+  {
+    question: "Wie wird der Bauschutt entsorgt?",
+    answer:
+      "Wir trennen Materialien sortenrein (z. B. Beton, Ziegel, Holz, Metall) und führen sie geregelt der Verwertung oder Entsorgung zu. Auf Wunsch dokumentieren wir die Entsorgung.",
+  },
+  {
+    question: "Was kostet ein Abbruch?",
+    answer:
+      "Der Preis hängt von Kubatur, Bausubstanz, Zugänglichkeit, Schadstoffen und Entsorgungsmengen ab. Deshalb kalkulieren wir nach Besichtigung und legen ein schriftliches Angebot – ohne versteckte Posten.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  ogType="article"
+  silo="abbruch"
+  schemas={[schema]}
+  breadcrumbs={breadcrumbs}
+  dateModified="2026-07-09"
+>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow">Abbruch &amp; Rückbau</p>
+      <h1>Abbruch und Rückbau in {site.address.city}</h1>
+
+      <AnswerFirst>
+        <p>
+          Wir führen Abbruch- und Rückbauarbeiten für Wohn- und Gewerbeobjekte in
+          {site.serviceAreaLabel} aus – vom kompletten Gebäudeabbruch über
+          Teilabbruch und Entkernung bis zum Betonabbruch. Materialien werden
+          sortenrein getrennt und geregelt entsorgt. Nach einer Besichtigung
+          erhalten Sie ein schriftliches, transparentes Angebot.
+        </p>
+      </AnswerFirst>
+
+      <p>
+        Als ausführender Betrieb planen wir jeden Rückbau technisch sauber:
+        Statik und Reihenfolge, Schadstoffe, Nachbarschutz, Zufahrt und Logistik.
+        Das hält den Ablauf termintreu und die Baustelle sicher.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--concrete">
+    <div class="wrap">
+      <h2>Unsere Abbruch-Leistungen</h2>
+      <div class="grid grid-2" style="margin-top:1.5rem">
+        {
+          leistungen.map((l) => (
+            <article class="card">
+              <h3><a href={l.href}>{l.title}</a></h3>
+              <p>{l.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <h2>Was den Abbruchpreis bestimmt</h2>
+      <p>
+        Statt Pauschalpreisen kalkulieren wir objektbezogen. Diese Faktoren
+        beeinflussen Aufwand und Kosten am stärksten:
+      </p>
+      <CostTable
+        caption="Einflussfaktoren auf Aufwand & Kosten"
+        headers={["Faktor", "Wirkung auf den Aufwand"]}
+        rows={[
+          ["Kubatur / Bausubstanz", "steigt mit Größe und Massivität"],
+          ["Schadstoffe (z. B. Asbest)", "erfordert Fachentsorgung"],
+          ["Zugänglichkeit / Lage", "beengte Lagen erhöhen den Aufwand"],
+          ["Entsorgungsmengen", "je nach Material und Trennung"],
+        ]}
+        note="Orientierung, kein verbindliches Angebot. Konkrete Richtwerte ergänzt der Betrieb nach Freigabe; der Preis folgt aus der Besichtigung."
+      />
+
+      <div class="disclaimer">
+        <strong>Hinweis zu Genehmigungen &amp; Entsorgung:</strong> Angaben auf
+        dieser Seite dienen der Orientierung und ersetzen keine behördliche oder
+        rechtliche Beratung. Verbindliche Auskünfte zu Bewilligungen und
+        Entsorgungsnachweisen erteilen die zuständigen Stellen.
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+</BaseLayout>

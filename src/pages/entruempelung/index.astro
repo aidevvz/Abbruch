@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnswerFirst from "../../components/AnswerFirst.astro";
+import Faq from "../../components/Faq.astro";
+import { site } from "../../config/site";
+import { serviceSchema } from "../../lib/schema";
+
+const path = "/entruempelung/";
+const title = `Entrümpelung & Haushaltsauflösung ${site.address.city} | ${site.brandName}`;
+const description = `Diskrete Entrümpelung in ${site.serviceAreaLabel}: Wohnung, Verlassenschaft, Keller & Dachboden, Haushaltsauflösung. Respektvoll, termintreu, besenrein.`;
+
+const breadcrumbs = [
+  { name: "Start", url: new URL("/", site.domain).href },
+  { name: "Entrümpelung", url: new URL(path, site.domain).href },
+];
+
+const schema = serviceSchema({
+  name: "Entrümpelung",
+  serviceType: "Entrümpelung",
+  description:
+    "Diskrete Entrümpelung von Wohnungen, Verlassenschaften, Kellern und Dachböden sowie komplette Haushaltsauflösungen mit besenreiner Übergabe.",
+  url: new URL(path, site.domain).href,
+});
+
+const leistungen = [
+  { href: "/entruempelung/wohnungsentruempelung/", title: "Wohnungsentrümpelung", text: "Vollständige Räumung einer Wohnung, sauber und termintreu." },
+  { href: "/entruempelung/verlassenschaft/", title: "Verlassenschaft", text: "Behutsame Räumung im Trauerfall, mit Zeit und Respekt." },
+  { href: "/entruempelung/keller-dachboden/", title: "Keller & Dachboden", text: "Entrümpelung schwer zugänglicher Räume, inkl. Abtransport." },
+  { href: "/entruempelung/haushaltsaufloesung/", title: "Haushaltsauflösung", text: "Komplette Auflösung eines Haushalts aus einer Hand." },
+];
+
+const faqs = [
+  {
+    question: "Wir stehen unter Zeitdruck – wie schnell können Sie räumen?",
+    answer:
+      "Wir wissen, dass oft eine Frist drückt, etwa bei Wohnungsübergaben. Sagen Sie uns Ihren Termin; wir stimmen die Räumung darauf ab und sagen ehrlich, was machbar ist.",
+  },
+  {
+    question: "Was passiert mit noch brauchbaren Gegenständen?",
+    answer:
+      "Auf Wunsch sortieren wir behutsam: Persönliches und Wertvolles wird beiseitegelegt, Brauchbares kann gespendet oder verwertet werden. Sie behalten die Kontrolle darüber, was bleibt.",
+  },
+  {
+    question: "Läuft die Entrümpelung diskret ab?",
+    answer:
+      "Ja. Wir arbeiten ruhig und unauffällig, gehen achtsam mit der Situation um und respektieren Ihre Privatsphäre und die der Nachbarschaft.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  ogType="article"
+  silo="entruempelung"
+  schemas={[schema]}
+  breadcrumbs={breadcrumbs}
+  dateModified="2026-07-09"
+>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow">Entrümpelung</p>
+      <h1>Entrümpelung in {site.address.city} – ruhig und diskret</h1>
+
+      <AnswerFirst>
+        <p>
+          Wir entrümpeln Wohnungen, Verlassenschaften, Keller und Dachböden in
+          {site.serviceAreaLabel} und lösen ganze Haushalte auf – termintreu und
+          mit besenreiner Übergabe. Gerade in belastenden Situationen arbeiten wir
+          behutsam und diskret. Nach einer kurzen Besichtigung erhalten Sie ein
+          klares, schriftliches Angebot.
+        </p>
+      </AnswerFirst>
+
+      <p>
+        Eine Wohnung aufzulösen ist selten nur eine organisatorische Aufgabe –
+        oft hängen Erinnerungen daran. Wir nehmen Ihnen die körperliche Arbeit ab
+        und geben der Situation den Raum, den sie braucht.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--care-soft)">
+    <div class="wrap">
+      <h2>Womit wir helfen</h2>
+      <div class="grid grid-2" style="margin-top:1.5rem">
+        {
+          leistungen.map((l) => (
+            <article class="card">
+              <h3><a href={l.href}>{l.title}</a></h3>
+              <p>{l.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <h2>So gehen wir vor</h2>
+      <p>
+        Wir besprechen zuerst in Ruhe, was Ihnen wichtig ist – etwa welche
+        Gegenstände erhalten bleiben sollen. Danach räumen wir vollständig,
+        transportieren ab und übergeben besenrein. Auf Wunsch dokumentieren wir
+        die ordnungsgemäße Entsorgung.
+      </p>
+
+      <div class="disclaimer">
+        Bei Verlassenschaften können erb- und mietrechtliche Fragen eine Rolle
+        spielen. Wir geben Orientierung, ersetzen aber keine Rechtsberatung –
+        im Zweifel wenden Sie sich an Notariat oder Rechtsberatung.
+      </div>
+
+      <p>
+        <a class="btn btn-primary" href="/kontakt/">Unverbindlich anfragen</a>
+      </p>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+</BaseLayout>

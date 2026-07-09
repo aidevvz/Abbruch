@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnswerFirst from "../../components/AnswerFirst.astro";
+import Faq from "../../components/Faq.astro";
+import { site } from "../../config/site";
+import { serviceSchema } from "../../lib/schema";
+
+const path = "/abbruch/gebaeudeabbruch/";
+const title = `Gebäudeabbruch ${site.address.city} | ${site.brandName}`;
+const description = `Kompletter Gebäudeabbruch in ${site.serviceAreaLabel}: geplant, sicher, mit sortenreiner Trennung und geregelter Entsorgung. Jetzt Besichtigung anfragen.`;
+
+const breadcrumbs = [
+  { name: "Start", url: new URL("/", site.domain).href },
+  { name: "Abbruch & Rückbau", url: new URL("/abbruch/", site.domain).href },
+  { name: "Gebäudeabbruch", url: new URL(path, site.domain).href },
+];
+
+const schema = serviceSchema({
+  name: "Gebäudeabbruch",
+  serviceType: "Gebäudeabbruch",
+  description:
+    "Vollständiger Abbruch von Wohn- und Gewerbegebäuden inklusive Fundament, mit sortenreiner Materialtrennung und geregelter Entsorgung.",
+  url: new URL(path, site.domain).href,
+});
+
+const faqs = [
+  {
+    question: "Wird das Fundament mit abgebrochen?",
+    answer:
+      "Auf Wunsch bauen wir auch Fundamente und Bodenplatten zurück und stellen die Fläche wie vereinbart wieder her. Den Umfang legen wir vor Ausführung schriftlich fest.",
+  },
+  {
+    question: "Wie lange dauert ein Gebäudeabbruch?",
+    answer:
+      "Die Dauer hängt von Größe, Bauweise und Zugänglichkeit ab. Einen belastbaren Zeitrahmen nennen wir nach der Besichtigung im Angebot.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  ogType="article"
+  silo="abbruch"
+  schemas={[schema]}
+  breadcrumbs={breadcrumbs}
+  dateModified="2026-07-09"
+>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow">Abbruch &amp; Rückbau</p>
+      <h1>Gebäudeabbruch in {site.address.city}</h1>
+
+      <AnswerFirst>
+        <p>
+          Beim Gebäudeabbruch tragen wir ein Gebäude vollständig und kontrolliert
+          ab – auf Wunsch inklusive Fundament. Vor Beginn klären wir Statik,
+          Schadstoffe, Nachbarschutz und Entsorgung. Materialien werden
+          sortenrein getrennt und geregelt der Verwertung zugeführt. Sie erhalten
+          nach Besichtigung ein schriftliches Angebot.
+        </p>
+      </AnswerFirst>
+
+      <h2>Ablauf beim Gebäudeabbruch</h2>
+      <p>
+        Wir planen die Abbruchreihenfolge so, dass die Baustelle jederzeit sicher
+        bleibt und Emissionen wie Staub und Lärm begrenzt werden. Vorhandene
+        Schadstoffe werden vor dem eigentlichen Abbruch fachgerecht ausgebaut.
+      </p>
+
+      <div class="disclaimer">
+        Angaben zur Orientierung; keine rechtliche oder behördliche Beratung.
+        Ob eine Abbruchbewilligung erforderlich ist, klärt die zuständige
+        Baubehörde.
+      </div>
+
+      <p><a class="btn btn-primary" href="/kontakt/">Besichtigung anfragen</a></p>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+</BaseLayout>

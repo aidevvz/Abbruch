@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, addressOneLine } from "../config/site";
+
+const path = "/kontakt/";
+const title = `Kontakt & Anfrage | ${site.brandName}`;
+const description = `Kontakt zu ${site.legalName} in ${site.address.city}: Anrufen, E-Mail schreiben oder Anfrage-Formular nutzen. Wir melden uns rasch zurück.`;
+
+const breadcrumbs = [
+  { name: "Start", url: new URL("/", site.domain).href },
+  { name: "Kontakt", url: new URL(path, site.domain).href },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Kontakt</p>
+      <h1>Anfrage &amp; Kontakt</h1>
+
+      <div class="grid grid-2" style="margin-top:1.5rem;align-items:start">
+        <!-- Direkter Kontakt -->
+        <div class="stack">
+          <p class="lead">
+            Am schnellsten telefonisch – oder schildern Sie Ihr Anliegen über das
+            Formular.
+          </p>
+          <p>
+            <a class="btn btn-primary" href={`tel:${site.phoneE164}`}
+              >{site.phoneDisplay} anrufen</a
+            >
+          </p>
+          <p>
+            E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <p class="nap">
+            <strong>{site.legalName}</strong><br />
+            <span>{addressOneLine}</span>
+          </p>
+
+          <!-- Lazy Google-Map: Embed-URL des echten Standorts einsetzen, dann
+               den Platzhalter durch das <iframe> ersetzen (loading="lazy"). -->
+          <div
+            style="background:var(--concrete);border:1px dashed var(--line);border-radius:var(--radius);padding:2rem;text-align:center;color:var(--steel)"
+          >
+            Karte: Google-Maps-Embed-URL des Standorts einsetzen
+            (<code>&lt;iframe loading="lazy" …&gt;</code>).
+          </div>
+        </div>
+
+        <!-- Anfrage-Formular: funktioniert out-of-the-box mit Netlify Forms.
+             Silo-Feld ermöglicht getrenntes Conversion-Tracking (Abbruch/Entrümpelung). -->
+        <div>
+          <form
+            name="anfrage"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/kontakt/?ok=1"
+          >
+            <input type="hidden" name="form-name" value="anfrage" />
+            <p hidden>
+              <label>Nicht ausfüllen: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-field">
+              <label for="anliegen">Ihr Anliegen</label>
+              <select id="anliegen" name="anliegen" required>
+                <option value="">Bitte wählen …</option>
+                <option value="abbruch">Abbruch / Rückbau</option>
+                <option value="entruempelung">Entrümpelung</option>
+                <option value="sonstiges">Sonstiges</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+
+            <div class="form-field">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel" />
+            </div>
+
+            <div class="form-field">
+              <label for="email">E-Mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+
+            <div class="form-field">
+              <label for="nachricht">Kurze Beschreibung (Objekt, Adresse, Termin)</label>
+              <textarea id="nachricht" name="nachricht" rows="5" required></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Anfrage senden</button>
+            <p style="font-size:.85rem;color:var(--steel);margin-top:.75rem">
+              Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur
+              Bearbeitung der Anfrage zu. Details in der
+              <a href="/datenschutz/">Datenschutzerklärung</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

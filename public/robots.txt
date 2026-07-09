@@ -1,0 +1,21 @@
+# robots.txt
+# CSS/JS werden NICHT blockiert (wichtig fürs Rendering durch Suchmaschinen).
+
+User-agent: *
+Allow: /
+
+# --- KI-/Antwort-Crawler ---
+# Standard: ERLAUBT (bessere Sichtbarkeit in KI-Antworten / GEO).
+# Das ist eine Geschäftsentscheidung. Zum Aussperren einzelner Bots jeweils
+# den passenden Block einkommentieren.
+#
+# User-agent: GPTBot
+# Disallow: /
+# User-agent: ClaudeBot
+# Disallow: /
+# User-agent: PerplexityBot
+# Disallow: /
+# User-agent: Google-Extended
+# Disallow: /
+
+Sitemap: https://IHRE-DOMAIN.at/sitemap-index.xml

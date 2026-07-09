@@ -1,0 +1,124 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { localBusinessSchema, breadcrumbSchema, type Crumb } from "../lib/schema";
+import { site } from "../config/site";
+
+interface Props {
+  title: string; // 50–60 Zeichen, Muster "Leistung + Ort | Betrieb"
+  description: string; // 140–160 Zeichen
+  /** Pfad ab Domain, mit führendem und abschließendem "/" – z. B. "/abbruch/" */
+  path: string;
+  ogType?: "website" | "article";
+  /** Silo steuert den Akzent (Amber vs. Care-Grün) und den <body>-Kontext */
+  silo?: "abbruch" | "entruempelung" | null;
+  /** Zusätzliche JSON-LD-Objekte (Service, FAQPage …) */
+  schemas?: Record<string, unknown>[];
+  breadcrumbs?: Crumb[];
+  /** ISO-Datum der letzten inhaltlichen Aktualisierung */
+  dateModified?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogType = "website",
+  silo = null,
+  schemas = [],
+  breadcrumbs = [],
+  dateModified,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(path, site.domain).href;
+
+// JSON-LD zusammenstellen: LocalBusiness immer, Breadcrumb wenn vorhanden, plus Seiten-Schemas
+const jsonLdBlocks: Record<string, unknown>[] = [localBusinessSchema()];
+if (breadcrumbs.length > 1) jsonLdBlocks.push(breadcrumbSchema(breadcrumbs));
+for (const s of schemas) jsonLdBlocks.push(s);
+
+const bodyClass = silo ? `silo-${silo}` : "";
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="de_AT" />
+    <meta property="og:site_name" content={site.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og-default.jpg", site.domain).href} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts: preconnect + display=swap für schnelles LCP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Strukturierte Daten (JSON-LD) -->
+    {
+      jsonLdBlocks.map((block) => (
+        <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
+  </head>
+
+  <body class={bodyClass}>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <Header silo={silo} />
+
+    {
+      breadcrumbs.length > 1 && (
+        <div class="wrap">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+      )
+    }
+
+    <main id="main">
+      <slot />
+    </main>
+
+    {
+      dateModified && (
+        <div class="wrap wrap-narrow">
+          <p class="updated">
+            Zuletzt aktualisiert:{" "}
+            <time datetime={dateModified}>
+              {new Date(dateModified).toLocaleDateString("de-AT")}
+            </time>
+          </p>
+        </div>
+      )
+    }
+
+    <Footer />
+  </body>
+</html>

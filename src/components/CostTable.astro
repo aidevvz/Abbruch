@@ -1,0 +1,40 @@
+---
+interface Props {
+  caption: string;
+  headers: string[];
+  /** Zeilen; Zellen ab Spalte 2 werden als Zahlenspalte (Mono) gesetzt */
+  rows: string[][];
+  note?: string;
+}
+const {
+  caption,
+  headers,
+  rows,
+  note = "Richtwerte zur Orientierung – kein verbindliches Angebot. Der tatsächliche Preis hängt von Objekt, Menge und Aufwand ab.",
+} = Astro.props;
+---
+
+<div class="table-scroll">
+  <table class="data">
+    <caption>{caption}</caption>
+    <thead>
+      <tr>{headers.map((h) => <th scope="col">{h}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            {row.map((cell, i) =>
+              i === 0 ? (
+                <th scope="row">{cell}</th>
+              ) : (
+                <td class="num">{cell}</td>
+              ),
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+{note && <p class="disclaimer">{note}</p>}

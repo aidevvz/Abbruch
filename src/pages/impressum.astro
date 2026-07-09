@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, addressOneLine } from "../config/site";
+
+const path = "/impressum/";
+const breadcrumbs = [
+  { name: "Start", url: new URL("/", site.domain).href },
+  { name: "Impressum", url: new URL(path, site.domain).href },
+];
+---
+<BaseLayout
+  title={`Impressum | ${site.brandName}`}
+  description="Impressum und Offenlegung gemäß gesetzlichen Vorgaben."
+  path={path}
+  breadcrumbs={breadcrumbs}
+  noindex={true}
+>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <h1>Impressum</h1>
+
+      <div class="disclaimer">
+        Rechtstext-Platzhalter. Bitte durch ein vollständiges, geprüftes Impressum
+        gemäß § 5 ECG und § 25 MedienG ersetzen (Firmenwortlaut, Rechtsform,
+        Firmenbuchnummer &amp; -gericht, UID, Gewerbeaufsichtsbehörde, Kammer-/
+        Berufsangaben). Im Zweifel rechtlich prüfen lassen.
+      </div>
+
+      <p class="nap">
+        <strong>{site.legalName}</strong><br />
+        {addressOneLine}<br />
+        Tel.: <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a><br />
+        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>Rechtsform: {site.legalForm}</p>
+      <p>Firmenbuchnummer / -gericht: «FN … / LG …»</p>
+      <p>UID-Nummer: «ATU…»</p>
+      <p>Gewerbe / Behörde: «…»</p>
+    </div>
+  </section>
+</BaseLayout>

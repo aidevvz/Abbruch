@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+
+const path = "/datenschutz/";
+const breadcrumbs = [
+  { name: "Start", url: new URL("/", site.domain).href },
+  { name: "Datenschutz", url: new URL(path, site.domain).href },
+];
+---
+<BaseLayout
+  title={`Datenschutz | ${site.brandName}`}
+  description="Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO."
+  path={path}
+  breadcrumbs={breadcrumbs}
+  noindex={true}
+>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <h1>Datenschutzerklärung</h1>
+      <div class="disclaimer">
+        Rechtstext-Platzhalter. Bitte durch eine vollständige, DSGVO-konforme
+        Datenschutzerklärung ersetzen (Verantwortlicher, Zwecke &amp; Rechts-
+        grundlagen, Formular-/Kontaktdaten, Hosting Netlify, ggf. Analytics &amp;
+        Consent, Betroffenenrechte, Aufbewahrung). Im Zweifel rechtlich prüfen
+        lassen.
+      </div>
+      <p>Verantwortlich: {site.legalName}</p>
+    </div>
+  </section>
+</BaseLayout>

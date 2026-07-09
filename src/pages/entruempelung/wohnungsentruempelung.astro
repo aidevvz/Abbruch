@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnswerFirst from "../../components/AnswerFirst.astro";
+import Faq from "../../components/Faq.astro";
+import { site } from "../../config/site";
+import { serviceSchema } from "../../lib/schema";
+
+const path = "/entruempelung/wohnungsentruempelung/";
+const title = `Wohnungsentrümpelung ${site.address.city} | ${site.brandName}`;
+const description = `Wohnungsentrümpelung in ${site.serviceAreaLabel}: vollständige Räumung, diskret und termintreu, mit besenreiner Übergabe. Jetzt unverbindlich anfragen.`;
+
+const breadcrumbs = [
+  { name: "Start", url: new URL("/", site.domain).href },
+  { name: "Entrümpelung", url: new URL("/entruempelung/", site.domain).href },
+  { name: "Wohnungsentrümpelung", url: new URL(path, site.domain).href },
+];
+
+const schema = serviceSchema({
+  name: "Wohnungsentrümpelung",
+  serviceType: "Wohnungsentrümpelung",
+  description:
+    "Vollständige Räumung einer Wohnung inklusive Abtransport und besenreiner Übergabe, diskret und termintreu ausgeführt.",
+  url: new URL(path, site.domain).href,
+});
+
+const faqs = [
+  {
+    question: "Muss ich vor der Räumung selbst aussortieren?",
+    answer:
+      "Nein. Sagen Sie uns nur, was erhalten bleiben soll – den Rest übernehmen wir. Auf Wunsch legen wir Persönliches und Dokumente gesondert beiseite.",
+  },
+  {
+    question: "Räumen Sie auch bei Übergabetermin mit Frist?",
+    answer:
+      "Ja. Nennen Sie uns den Übergabetermin; wir planen die Räumung so, dass die Wohnung rechtzeitig besenrein übergeben werden kann.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  ogType="article"
+  silo="entruempelung"
+  schemas={[schema]}
+  breadcrumbs={breadcrumbs}
+  dateModified="2026-07-09"
+>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow">Entrümpelung</p>
+      <h1>Wohnungsentrümpelung in {site.address.city}</h1>
+
+      <AnswerFirst>
+        <p>
+          Bei der Wohnungsentrümpelung räumen wir eine Wohnung vollständig,
+          transportieren alles ab und übergeben besenrein. Sie sagen uns, was
+          bleiben soll; um den Rest kümmern wir uns. Auf Wunsch spenden oder
+          verwerten wir noch Brauchbares. Nach kurzer Besichtigung erhalten Sie
+          ein festes Angebot.
+        </p>
+      </AnswerFirst>
+
+      <p>
+        Ob nach einem Umzug, bei einer Übergabe oder in einer schwierigen
+        Lebenssituation: Wir nehmen Ihnen die Räumung ab und gehen achtsam mit
+        dem um, was in der Wohnung zurückbleibt.
+      </p>
+
+      <p>
+        <a class="btn btn-primary" href="/kontakt/">Unverbindlich anfragen</a>
+      </p>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+</BaseLayout>

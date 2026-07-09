@@ -1,0 +1,75 @@
+---
+import { site, addressOneLine } from "../config/site";
+
+const dayLabels: Record<string, string> = {
+  Mo: "Mo", Tu: "Di", We: "Mi", Th: "Do", Fr: "Fr", Sa: "Sa", Su: "So",
+};
+const fmtDays = (days: readonly string[]) =>
+  days.map((d) => dayLabels[d] ?? d).join("–");
+
+const year = new Date().getFullYear();
+const hasGbp = site.googleBusinessProfile && !site.googleBusinessProfile.includes("«");
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <!-- NAP-Block: Text (nicht Bild), zeichengenau aus der zentralen Config -->
+    <div class="nap">
+      <h4>{site.legalName}</h4>
+      <address>
+        {site.address.street}<br />
+        {site.address.postalCode}
+        {site.address.city}<br />
+        {site.address.countryName}<br />
+        <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      {
+        hasGbp && (
+          <p style="margin-top:1rem">
+            <a href={site.googleBusinessProfile} rel="noopener">
+              Google-Unternehmensprofil ansehen
+            </a>
+          </p>
+        )
+      }
+    </div>
+
+    <div>
+      <h4>Öffnungszeiten</h4>
+      <ul style="list-style:none;padding:0;margin:0;line-height:1.9">
+        {
+          site.openingHours.map((slot) => (
+            <li>
+              {fmtDays(slot.days)}: {slot.opens}–{slot.closes}
+            </li>
+          ))
+        }
+      </ul>
+      {
+        site.availabilityNote && !site.availabilityNote.includes("«") && (
+          <p style="margin-top:.75rem">{site.availabilityNote}</p>
+        )
+      }
+    </div>
+
+    <div>
+      <h4>Leistungen</h4>
+      <ul style="list-style:none;padding:0;margin:0;line-height:1.9">
+        <li><a href="/abbruch/">Abbruch &amp; Rückbau</a></li>
+        <li><a href="/entruempelung/">Entrümpelung</a></li>
+        <li><a href="/referenzen/">Referenzen</a></li>
+        <li><a href="/ratgeber/">Ratgeber</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
+      </ul>
+      <p style="margin-top:1rem">Einzugsgebiet: {site.serviceAreaLabel}</p>
+    </div>
+  </div>
+
+  <div class="wrap footer-legal">
+    <span>© {year} {site.legalName}</span>
+    <span>
+      <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a>
+    </span>
+  </div>
+</footer>
